@@ -25,13 +25,18 @@ interface. In the context of a container, this means you would normally need to
 provide a configuration file with your settings.
 
 However, this container provides a default configuration which listens on port
-1883 for unauthenticated access, and port 9883 for the local http dashboard.
-If you wish to run mosquitto without any authentication, and without setting
-any other configuration options, you can run without a configuration by binding
-the appropriate network ports:
+1883 for unauthenticated access. If you wish to run mosquitto without any
+authentication, and without setting any other configuration options, you can
+run without a configuration by binding the appropriate network ports:
 ```
-docker run -it -p 1883:1883 -p localhost:9883:9883 eclipse-mosquitto:<version>
+docker run -it -p 1883:1883 eclipse-mosquitto:<version>
 ```
+
+The default configuration also starts the http dashboard on port 9883, bound to
+the loopback interface inside the container and with anonymous access
+disabled. It cannot be reached from the host or from other containers. The
+http_api listener should only be exposed through a reverse proxy that provides
+encryption and authentication; to do so, provide your own configuration file.
 
 ## Configuration
 To use a custom configuration file, create a **local** config directory with a
