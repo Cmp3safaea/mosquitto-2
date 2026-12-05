@@ -289,6 +289,7 @@ tests = [
     (2, './22-http-api-auth.py'),
     (2, './22-http-api-file.py'),
     (2, './22-http-api-tls.py'),
+    (2, './22-http-api-docker-anon.py'),
 
     (1, './23-security-acl-file-reload.py'),
 ]
